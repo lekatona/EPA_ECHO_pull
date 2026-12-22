@@ -1,5 +1,8 @@
-### Template for Enforement and Compilation History Online (ECHO) 
+### Template for Enforcement and Compilation History Online (ECHO) 
 ###   data pull using the package 'echor'
+### Note: While creating this template, nearly every function threw an error
+###   at least once! You will receive an error message with a brief explanation
+###   (e.g., 429 error: Too many requests. Please wait.) Be patient and try again later!
 
 ### select packages
 packages <- c("tidyverse","here", "knitr", "kableExtra", 
@@ -30,23 +33,28 @@ facility_info <- echoSDWGetSystems(p_st = "CO", p_co = "Gunnison")
 ###    Use output = "df" for a data frame; output = "sf" for a shapefile
 ###    Use decimal degrees for the latitude and longitude of your bounds
 facilities_bound <- echoWaterGetFacilityInfo(
-                            p_c1lon = '-107.157046',
-                            p_c2lon = '-106.900970', 
-                            p_c1lat = '38.932362',
-                            p_c2lat = '38.801989',
+                            p_c2lon = '-107.157046',
+                            p_c1lon = '-106.900970', 
+                            p_c2lat = '38.932362',
+                            p_c1lat = '38.801989',
                             output = "df")
 
 facilities_bound_sf <- echoWaterGetFacilityInfo(
-  p_c1lon = '-107.157046',
-  p_c2lon = '-106.900970', 
-  p_c1lat = '38.932362',
-  p_c2lat = '38.801989',
+  p_c2lon = '-107.157046', ### c1 = minimum lat or long; c2 = maximum lat or long
+  p_c1lon = '-106.900970', 
+  p_c2lat = '38.932362',
+  p_c1lat = '38.801989',
   output = "sf")
 
 ### Notes:
-###  - There are a ton of customizable options for echoWaterGetFacilityInfo()
-###  - 
+###  - There are a ton of customization options for echoWaterGetFacilityInfo()
+###  - a potentially useful option is to pull by HUC using 'p_huc'. Can query 
+###     multiple HUCs of the same resolution (e.g., HUC 8) as p_huc = c("14020001", "14020002")
 
+facilities_bound_huc = echoWaterGetFacilityInfo(
+  p_huc = c("14020001 ", "14020002", "14020004"), 
+  output = "df"
+)
 
 ### map the facilities
 facilities_bound_sf|>
